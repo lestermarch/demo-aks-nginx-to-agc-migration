@@ -1,0 +1,19 @@
+# azd environment state
+.azure
+
+# Helm chart caches
+*.tgz
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Local env overrides
+*.local.env
+.env

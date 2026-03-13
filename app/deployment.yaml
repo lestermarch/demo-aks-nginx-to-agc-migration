@@ -1,0 +1,62 @@
+---
+# DEFRA Digital Services portal frontend (static nginx)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: defra-frontend
+  namespace: defra
+  labels:
+    app: defra-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: defra-frontend
+  template:
+    metadata:
+      labels:
+        app: defra-frontend
+    spec:
+      containers:
+        - name: defra-frontend
+          image: ${AZURE_CONTAINER_REGISTRY_ENDPOINT}/defra-frontend:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+---
+# DEFRA mock API (Python Flask)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: defra-api
+  namespace: defra
+  labels:
+    app: defra-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: defra-api
+  template:
+    metadata:
+      labels:
+        app: defra-api
+    spec:
+      containers:
+        - name: defra-api
+          image: ${AZURE_CONTAINER_REGISTRY_ENDPOINT}/defra-api:latest
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi

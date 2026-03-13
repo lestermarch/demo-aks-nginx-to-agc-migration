@@ -1,0 +1,28 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: defra-frontend
+  namespace: defra
+spec:
+  selector:
+    app: defra-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: defra-api
+  namespace: defra
+spec:
+  selector:
+    app: defra-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 5000
+  type: ClusterIP

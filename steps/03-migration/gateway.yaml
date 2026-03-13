@@ -1,0 +1,31 @@
+---
+# GatewayClass – registers the ALB controller as a Gateway API implementation.
+# One GatewayClass per cluster is sufficient.
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: azure-alb-external
+spec:
+  # Controller name used by the ALB controller
+  controllerName: alb.networking.azure.io/alb-controller
+---
+# Gateway – represents a single App Gateway for Containers "listener".
+# The two annotations tell the ALB controller which ApplicationLoadBalancer
+# resource (and which namespace it lives in) to attach this Gateway to.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: defra-gateway
+  namespace: defra
+  annotations:
+    alb.networking.azure.io/alb-namespace: azure-alb-system
+    alb.networking.azure.io/alb-name: agc-defra
+spec:
+  gatewayClassName: azure-alb-external
+  listeners:
+    - name: http-listener
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same          # Only HTTPRoutes in the 'defra' namespace

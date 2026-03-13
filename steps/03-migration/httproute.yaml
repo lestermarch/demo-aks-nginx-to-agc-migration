@@ -1,0 +1,43 @@
+---
+# HTTPRoute – Gateway API equivalent of the NGINX Ingress resource.
+#
+# Two rules mirror the nginx-ingress.yaml setup:
+#   /api/* → defra-api:80   (the Flask backend; ingress nginx strips the /api
+#             prefix via rewrite-target, so here we use a URLRewrite filter)
+#   /      → defra-frontend:80  (catch-all; static HTML served by nginx)
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: defra-route
+  namespace: defra
+spec:
+  parentRefs:
+    - name: defra-gateway
+      namespace: defra
+      sectionName: http-listener
+  hostnames:
+    - defra-demo.northeurope.cloudapp.azure.com
+  rules:
+    # /api/* → defra-api, stripping the /api prefix
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /
+      backendRefs:
+        - name: defra-api
+          port: 80
+
+    # / (catch-all) → defra-frontend
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: defra-frontend
+          port: 80

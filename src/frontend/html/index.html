@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DEFRA Digital Services</title>
+  <link rel="stylesheet" href="/stylesheets/govuk-frontend.min.css" />
+  <style>
+    /*
+     * Service cards – GDS does not provide a card component, so minimal
+     * custom CSS is needed only here.  Everything else defers to govuk-frontend.
+     */
+    .service-card {
+      background: #ffffff;
+      border-top: 4px solid #1d70b8;
+      padding: 20px;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    .service-card--water   { border-top-color: #1d70b8; }
+    .service-card--air     { border-top-color: #003078; }
+    .service-card--nature  { border-top-color: #00703c; }
+    .service-card--farming { border-top-color: #f47738; }
+    .service-card--waste   { border-top-color: #912b88; }
+    .service-card--land    { border-top-color: #5694ca; }
+
+    /* Bottom spacing between card columns */
+    .service-card-column {
+      margin-bottom: 20px;
+    }
+
+    /* Flex layout inside card header row */
+    .service-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+
+<!--
+  Enable JS-enhanced component behaviour (e.g. skip link focus management).
+  Placed before any component HTML so the class is present when components init.
+-->
+<script>
+  document.body.className = (document.body.className
+    ? document.body.className + ' js-enabled'
+    : 'js-enabled') + ' govuk-frontend-supported';
+</script>
+
+<!-- Skip link: accessibility requirement per GDS -->
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">
+  Skip to main content
+</a>
+
+<!-- ── GOV.UK Header ── -->
+<header class="govuk-header" role="banner" data-module="govuk-header">
+  <div class="govuk-header__container govuk-width-container">
+    <div class="govuk-header__logo">
+      <a href="/" class="govuk-header__link govuk-header__link--homepage">
+        <!--
+          Production deployments should replace this SVG with the official
+          GOV.UK logotype from node_modules/govuk-frontend/dist/govuk/assets.
+          The paths below are the Tudor Crown logotype from govuk-frontend v5/v6.
+        -->
+        <svg
+          focusable="false"
+          role="img"
+          class="govuk-header__logotype"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 148 30"
+          height="30"
+          width="148"
+          aria-label="GOV.UK"
+        >
+          <title>GOV.UK</title>
+          <path fill="currentColor" d="M22.6 10.4c-1 .4-2-.1-2.4-1-.4-.9.1-2 1-2.4.9-.4 2 .1 2.4 1s-.1 2-1 2.4m-5.9 6.7c-.9.4-2-.1-2.4-1-.4-.9.1-2 1-2.4.9-.4 2 .1 2.4 1s-.1 2-1 2.4m10.8.9c-.9.4-2-.1-2.4-1-.4-.9.1-2 1-2.4.9-.4 2 .1 2.4 1s-.1 2-1 2.4m3.3 4.8c-1 .4-2-.1-2.4-1-.4-.9.1-2 1-2.4.9-.4 2 .1 2.4 1s-.1 2-1 2.4M17 4.7l2.3 1.2V2.5l-2.3.7-.2-.2.9-3h-3.4l.9 3-.2.2c-.1.1-2.3-.7-2.3-.7v3.4L15 4.7c.2.1.4.2.5.4l1.6 6.7c.7.9 1.9 1.2 2.8.7.9-.4 1.3-1.4 1-2.3L19.1 8c1-.3 1.8-1.2 2-2.2v-.6zM10 4.7l2.3 1.2V2.5l-2.3.7-.2-.2.9-3H7.3l.9 3-.2.2-2.3-.7v3.4L8 4.7c.2.1.4.2.5.4l1.5 6.7c.7.9 1.9 1.3 2.8.7.9-.4 1.3-1.4 1-2.3L12 8c1-.3 1.9-1.2 2-2.2v-.6zM82.5 38.6h.6l2.9-13.6 2.9 13.6h.6l3.3-15.2-1.1-.2-2.7 12.4-2.9-13.6h-.5l-2.9 13.6-2.7-12.4-1.1.2 3.6 15.2zm-65.9-7.7c-1 .4-2-.1-2.4-1-.4-.9.1-2 1-2.4.9-.4 2 .1 2.4 1s-.1 2-1 2.4M2.5 28.3c-.9.4-2-.1-2.4-1-.4-.9.1-2 1-2.4.9-.4 2 .1 2.4 1s-.1 2-1 2.4M8.4 22c-.9.4-2-.1-2.4-1-.4-.9.1-2 1-2.4.9-.4 2 .1 2.4 1s-.1 2-1 2.4m0-9.7c-.9.4-2-.1-2.4-1-.4-.9.1-2 1-2.4.9-.4 2 .1 2.4 1s-.1 2-1 2.4" />
+          <text x="59" y="19.5" fill="currentColor" font-size="14.4" font-weight="bold" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">GOV.UK</text>
+        </svg>
+      </a>
+    </div>
+    <div class="govuk-header__content">
+      <a href="/" class="govuk-header__service-name">
+        DEFRA Digital Services
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ── Phase banner (must appear inside or directly after header) ── -->
+<div class="govuk-width-container">
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content">
+      <strong class="govuk-tag govuk-phase-banner__content__tag">
+        Beta
+      </strong>
+      <span class="govuk-phase-banner__text">
+        This is a demonstration environment running on Azure Kubernetes Service.
+      </span>
+    </p>
+  </div>
+</div>
+
+<!-- ── Main content ── -->
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+    <h1 class="govuk-heading-xl">Environmental &amp; Rural API Services</h1>
+    <p class="govuk-body-l">
+      Explore the data services provided by the Department for Environment,
+      Food &amp; Rural Affairs.
+    </p>
+
+    <!-- Service cards are injected here by loadServices() -->
+    <div class="govuk-grid-row" id="grid">
+      <div class="govuk-grid-column-full">
+        <p class="govuk-body">Loading services&hellip;</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── GOV.UK Footer ── -->
+<footer class="govuk-footer" role="contentinfo">
+  <div class="govuk-width-container">
+    <div class="govuk-footer__meta">
+      <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          class="govuk-footer__licence-logo"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 483.2 195.7"
+          height="17"
+          width="41"
+        >
+          <path
+            fill="currentColor"
+            d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"
+          />
+        </svg>
+        <span class="govuk-footer__licence-description">
+          All content is available under the
+          <a
+            class="govuk-footer__link"
+            href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+            rel="license"
+          >Open Government Licence v3.0</a>, except where otherwise stated
+        </span>
+      </div>
+      <div class="govuk-footer__meta-item">
+        <a
+          class="govuk-footer__link govuk-footer__copyright-logo"
+          href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/"
+        >&copy; Crown copyright</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Initialise GOV.UK Frontend components (skip link, error summary, etc.) -->
+<script type="module">
+  import { initAll } from '/javascripts/govuk-frontend.min.js';
+  initAll();
+</script>
+
+<script>
+  // Map API status values → govuk-tag colour modifiers
+  const STATUS_TAG = {
+    operational: 'govuk-tag--green',
+    degraded:    'govuk-tag--orange',
+    maintenance: 'govuk-tag--blue',
+  };
+
+  // Map category names → govuk-tag colour modifiers
+  const CAT_TAG = {
+    Water:   'govuk-tag--blue',
+    Air:     'govuk-tag--blue',
+    Nature:  'govuk-tag--green',
+    Farming: 'govuk-tag--yellow',
+    Waste:   'govuk-tag--purple',
+    Land:    'govuk-tag--teal',
+  };
+
+  async function loadServices() {
+    const grid = document.getElementById('grid');
+    try {
+      const res = await fetch('/api/services');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const services = await res.json();
+
+      grid.innerHTML = services.map(s => `
+        <div class="govuk-grid-column-one-third service-card-column">
+          <div class="service-card service-card--${s.category.toLowerCase()}">
+            <div class="service-card__header">
+              <strong class="govuk-tag ${CAT_TAG[s.category] || ''}">${s.category}</strong>
+              <strong class="govuk-tag ${STATUS_TAG[s.status] || ''}">${s.status}</strong>
+            </div>
+            <h2 class="govuk-heading-m">${s.name}</h2>
+            <p class="govuk-body">${s.description}</p>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      grid.innerHTML = `
+        <div class="govuk-grid-column-full">
+          <div class="govuk-error-summary" data-module="govuk-error-summary">
+            <div role="alert">
+              <h2 class="govuk-error-summary__title">There is a problem</h2>
+              <div class="govuk-error-summary__body">
+                <p class="govuk-body">Could not load services. The API may be unavailable.</p>
+                <p class="govuk-body"><code>${err.message}</code></p>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+  }
+
+  loadServices();
+</script>
+
+</body>
+</html>
